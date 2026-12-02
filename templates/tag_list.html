@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タグ管理 | まちナビさいたま</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/shopping_street.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="{{ url_for('admin') }}" class="site-logo">
+                まちナビさいたま
+                <span>管理者ページ</span>
+            </a>
+
+            <a href="{{ url_for('admin') }}" class="back-button">
+                管理者ページへ戻る
+            </a>
+        </div>
+    </header>
+
+    <main class="main-container category-container">
+
+        <section class="page-heading">
+            <p class="eyebrow">TAG MANAGEMENT</p>
+            <h1>タグ管理</h1>
+            <p class="page-description">
+                店舗の特徴を表すタグを管理できます。
+            </p>
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-area">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="category-content">
+
+            <div class="category-toolbar">
+                <div>
+                    <h2>登録済みのタグ</h2>
+                    <p>店舗に設定するタグを確認・編集できます。</p>
+                </div>
+
+                <a href="{{ url_for('tag_new') }}"
+                   class="primary-button">
+                    ＋ 新しいタグを登録
+                </a>
+            </div>
+
+            <div class="category-card">
+
+                {% if tags %}
+                    <div class="category-table-wrapper">
+                        <table class="category-table">
+                            <thead>
+                                <tr>
+                                    <th>タグ名</th>
+                                    <th>使用店舗数</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for tag in tags %}
+                                    <tr>
+                                        <td>
+                                            <span class="category-name">
+                                                {{ tag.tag_name }}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <span class="store-count">
+                                                {{ tag.store_count }} 店舗
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <div class="category-actions">
+                                                <a href="{{ url_for(
+                                                    'tag_edit',
+                                                    tag_id=tag.tag_id
+                                                ) }}" class="edit-button">
+                                                    編集
+                                                </a>
+
+                                                <form
+                                                    action="{{ url_for(
+                                                        'tag_delete',
+                                                        tag_id=tag.tag_id
+                                                    ) }}"
+                                                    method="POST"
+                                                    onsubmit="return confirm('このタグを削除してもよろしいですか？');"
+                                                >
+                                                    <button type="submit"
+                                                            class="delete-button">
+                                                        削除
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% else %}
+                    <div class="category-empty">
+                        <p>タグが登録されていません。</p>
+                        <span>「新しいタグを登録」から追加してください。</span>
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>まちナビさいたま</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

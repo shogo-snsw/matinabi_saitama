@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>店舗の新規登録 | まちナビさいたま</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/shopping_street.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="{{ url_for('admin') }}" class="site-logo">
+                まちナビさいたま
+                <span>管理者ページ</span>
+            </a>
+
+            <a href="{{ url_for('shopping_street_store_list', street_id=street['street_id']) }}"
+               class="back-button">
+                店舗一覧へ戻る
+            </a>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="page-heading">
+            <p class="eyebrow">NEW STORE</p>
+            <h1>店舗の新規登録</h1>
+            <p class="page-description">
+                店舗の基本情報や特徴を入力してください。
+            </p>
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-area">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="form-section">
+
+            <form method="POST" class="admin-form">
+
+                <div class="belonging-street">
+                    <span>所属商店街</span>
+                    <strong>{{ street['street_name'] }}</strong>
+                </div>
+
+                <div class="form-group">
+                    <label for="store_name">
+                        店舗名 <span class="required-label">必須</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="store_name"
+                        name="store_name"
+                        placeholder="店舗名を入力してください"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category_id">ジャンル</label>
+                    <select id="category_id" name="category_id">
+                        <option value="">未設定</option>
+                        {% for category in categories %}
+                            <option value="{{ category['category_id'] }}">
+                                {{ category['category_name'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- タグ選択 -->
+                <div class="form-group tag-form-group">
+
+                    <div class="tag-heading">
+                        <label>タグ</label>
+                        <span class="tag-limit-label">最大3つ</span>
+                    </div>
+
+                    <p class="tag-description">
+                        店舗の特徴に合うタグを選択してください。
+                    </p>
+
+                    <div class="tag-selection-count">
+                        選択中：
+                        <strong><span id="tagCount">0</span> / 3</strong>
+                    </div>
+
+                    <div id="selectedTags" class="selected-tags"></div>
+
+                    <input
+                        type="search"
+                        id="tagSearch"
+                        class="tag-search"
+                        placeholder="タグを検索..."
+                        autocomplete="off"
+                    >
+
+                    <div class="tag-list" id="tagList">
+                        {% for tag in tags %}
+                            <label class="tag-item"
+                                   data-tag-name="{{ tag['tag_name'] }}">
+                                <input
+                                    type="checkbox"
+                                    name="tag_ids"
+                                    value="{{ tag['tag_id'] }}"
+                                >
+                                <span>{{ tag['tag_name'] }}</span>
+                            </label>
+                        {% else %}
+                            <p class="no-tags-message">
+                                登録されているタグはありません。
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <p class="tag-limit-message" id="tagLimitMessage">
+                        タグは3つまで選択できます。
+                    </p>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="description">紹介文</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="店舗の特徴や魅力を入力してください。"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">住所</label>
+                    <input
+                        type="text"
+                        id="address"
+                        name="address"
+                        placeholder="店舗の住所を入力してください"
+                    >
+                </div>
+
+                <div class="form-subheading">
+                    <h2>Google Places情報</h2>
+                    <p>
+                        Google Places APIと連携する場合に使用します。
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="google_place_id">Google Place ID</label>
+                    <input
+                        type="text"
+                        id="google_place_id"
+                        name="google_place_id"
+                        placeholder="Google Place IDを入力してください"
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('shopping_street_store_list', street_id=street['street_id']) }}"
+                       class="cancel-button">
+                        キャンセル
+                    </a>
+
+                    <button type="submit" class="primary-button">
+                        登録する
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="footer">
+            <p>まちナビさいたま</p>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const checkboxes = [
+                ...document.querySelectorAll('input[name="tag_ids"]')
+            ];
+
+            const tagCount = document.getElementById("tagCount");
+            const selectedTags = document.getElementById("selectedTags");
+            const tagSearch = document.getElementById("tagSearch");
+            const tagLimitMessage = document.getElementById("tagLimitMessage");
+
+            // 選択中のタグを表示する
+            function updateTags() {
+                const checkedBoxes = checkboxes.filter(
+                    checkbox => checkbox.checked
+                );
+
+                const count = checkedBoxes.length;
+                tagCount.textContent = count;
+
+                // 選択中のタグをチップ表示
+                selectedTags.replaceChildren();
+
+                checkedBoxes.forEach(checkbox => {
+                    const label = checkbox.closest(".tag-item");
+                    const tagName = label.dataset.tagName;
+
+                    const chip = document.createElement("span");
+                    chip.className = "selected-tag";
+
+                    const name = document.createElement("span");
+                    name.textContent = tagName;
+
+                    const removeButton = document.createElement("button");
+                    removeButton.type = "button";
+                    removeButton.className = "remove-tag";
+                    removeButton.textContent = "×";
+                    removeButton.setAttribute(
+                        "aria-label",
+                        tagName + "の選択を解除"
+                    );
+
+                    removeButton.addEventListener("click", () => {
+                        checkbox.checked = false;
+                        updateTags();
+                    });
+
+                    chip.append(name, removeButton);
+                    selectedTags.appendChild(chip);
+                });
+
+                // 3つ選択されている場合、未選択のタグを無効化
+                checkboxes.forEach(checkbox => {
+                    checkbox.disabled = count >= 3 && !checkbox.checked;
+                });
+
+                tagLimitMessage.textContent =
+                    count >= 3
+                        ? "最大3つまで選択されています。別のタグを選ぶには、選択中のタグを解除してください。"
+                        : "タグは3つまで選択できます。";
+            }
+
+            // タグ検索
+            tagSearch.addEventListener("input", () => {
+                const keyword = tagSearch.value.trim().toLowerCase();
+
+                checkboxes.forEach(checkbox => {
+                    const label = checkbox.closest(".tag-item");
+                    const tagName = label.dataset.tagName.toLowerCase();
+
+                    label.classList.toggle(
+                        "hidden",
+                        !tagName.includes(keyword)
+                    );
+                });
+            });
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener("change", updateTags);
+            });
+
+            updateTags();
+        });
+    </script>
+
+</body>
+</html>

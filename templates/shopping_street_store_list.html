@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>店舗管理 | まちナビさいたま</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/shopping_street.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="{{ url_for('admin') }}" class="site-logo">
+                まちナビさいたま
+                <span>管理者ページ</span>
+            </a>
+
+            <a href="{{ url_for('shopping_street_list') }}"
+               class="back-button">
+                商店街一覧へ戻る
+            </a>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="page-heading">
+            <p class="eyebrow">STORE MANAGEMENT</p>
+            <h1>{{ street["street_name"] }}</h1>
+            <p class="page-description">
+                この商店街に所属する店舗を管理できます。
+            </p>
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-area">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="list-section">
+
+            <div class="section-top">
+                <div>
+                    <h2>登録済み店舗</h2>
+                    <p>店舗の情報を確認・編集できます。</p>
+                </div>
+
+                <a href="{{ url_for('store_new', street_id=street['street_id']) }}"
+                   class="primary-button">
+                    <span>＋</span> 新しい店舗を登録
+                </a>
+            </div>
+
+            <!-- 店舗名検索 -->
+            <form method="GET"
+                  action="{{ url_for('shopping_street_store_list', street_id=street['street_id']) }}"
+                  class="search-form">
+
+                <div class="search-input-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="search"
+                        name="q"
+                        placeholder="店舗名で検索"
+                        value="{{ search_query }}"
+                    >
+                </div>
+
+                <button type="submit" class="search-button">
+                    検索
+                </button>
+
+                {% if search_query %}
+                    <a href="{{ url_for('shopping_street_store_list', street_id=street['street_id']) }}"
+                       class="clear-button">
+                        検索解除
+                    </a>
+                {% endif %}
+            </form>
+
+            {% if stores %}
+
+                <div class="store-list">
+
+                    {% for store in stores %}
+                        <article class="store-card">
+
+                            <div class="store-info">
+
+                                <div class="store-title">
+                                    <span class="store-id">
+                                        ID: {{ store["store_id"] }}
+                                    </span>
+
+                                    <h3>{{ store["store_name"] }}</h3>
+
+                                    <span class="category-badge">
+                                        {{ store["category_name"] or "ジャンル未設定" }}
+                                    </span>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">住所</span>
+                                    <p>{{ store["address"] or "未登録" }}</p>
+                                </div>
+
+                                <div class="info-item">
+                                    <span class="info-label">紹介文</span>
+                                    <p>{{ store["description"] or "紹介文は未登録です。" }}</p>
+                                </div>
+
+                            </div>
+
+                            <div class="store-actions">
+
+                                <a href="{{ url_for('store_edit', store_id=store['store_id']) }}"
+                                   class="edit-button">
+                                    編集
+                                </a>
+
+                                <form method="POST"
+                                      action="{{ url_for('store_delete', store_id=store['store_id']) }}"
+                                      onsubmit="return confirm('本当に削除しますか？');">
+
+                                    <button type="submit"
+                                            class="delete-button">
+                                        削除
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </article>
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">?</div>
+
+                    {% if search_query %}
+                        <h3>検索結果がありません</h3>
+                        <p>
+                            「{{ search_query }}」に一致する店舗はありません。
+                        </p>
+                    {% else %}
+                        <h3>店舗が登録されていません</h3>
+                        <p>
+                            この商店街には、まだ店舗が登録されていません。
+                        </p>
+                    {% endif %}
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <footer class="footer">
+            <p>まちナビさいたま</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

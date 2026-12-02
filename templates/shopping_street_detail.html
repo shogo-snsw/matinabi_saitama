@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ street['street_name'] }}の店舗一覧 | まちナビさいたま</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/user.css') }}">
+</head>
+<body>
+
+    <header class="user-header">
+        <div class="user-header-inner">
+            <a href="{{ url_for('index') }}" class="user-logo">
+                まちナビさいたま
+            </a>
+        </div>
+    </header>
+
+    <main class="user-main">
+
+        <div class="result-back">
+            <a href="{{ url_for(
+                'search_results',
+                category_ids=request.args.getlist('category_ids'),
+                tag_ids=request.args.getlist('tag_ids')
+            ) }}">
+                ← 検索結果に戻る
+            </a>
+        </div>
+
+        <section class="user-heading">
+            <p class="user-eyebrow">SHOPPING STREET</p>
+            <h1>{{ street['street_name'] }}</h1>
+            <p>{{ street['address'] }}</p>
+        </section>
+
+        {% if street['description'] %}
+            <section class="street-detail">
+                <p>{{ street['description'] }}</p>
+            </section>
+        {% endif %}
+
+        <section class="store-section">
+
+            <div class="user-heading">
+                <h2>店舗一覧</h2>
+                <p>この商店街にある店舗を紹介します。</p>
+            </div>
+
+            <div class="map-link">
+                <a href="{{ url_for(
+                    'shopping_street_map',
+                    street_id=street['street_id'],
+                    category_ids=request.args.getlist('category_ids'),
+                    tag_ids=request.args.getlist('tag_ids')
+                ) }}">
+                    周辺マップを見る →
+                </a>
+            </div>
+            
+            {% if stores %}
+
+                <p class="result-count">
+                    {{ stores|length }}件の店舗が見つかりました。
+                </p>
+
+                <div class="store-list">
+
+                    {% for store in stores %}
+
+                        <article class="store-item">
+
+                            <div class="store-item-main">
+
+                                <h3>{{ store['store_name'] }}</h3>
+
+                                {% if store['category_name'] %}
+                                    <span class="store-category">
+                                        {{ store['category_name'] }}
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                            {% if store['description'] %}
+                                <p class="store-description">
+                                    {{ store['description'] }}
+                                </p>
+                            {% endif %}
+
+                            {% if store['address'] %}
+                                <p class="store-address">
+                                    <span>住所</span>
+                                    {{ store['address'] }}
+                                </p>
+                            {% endif %}
+
+                            {% if store['tag_names'] %}
+                                <div class="store-tags">
+                                    {% for tag in store['tag_names'].split(',') %}
+                                        <span>{{ tag }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="result-empty">
+                    <h2>店舗が登録されていません</h2>
+                    <p>この商店街には、まだ店舗が登録されていません。</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <div class="result-back">
+            <a href="{{ url_for(
+                'search_results',
+                category_ids=request.args.getlist('category_ids'),
+                tag_ids=request.args.getlist('tag_ids')
+            ) }}">
+                ← 検索結果に戻る
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="user-footer">
+        <p>まちナビさいたま</p>
+    </footer>
+
+</body>
+</html>

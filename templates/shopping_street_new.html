@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商店街の新規登録 | まちナビさいたま</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/shopping_street.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="{{ url_for('admin') }}" class="site-logo">
+                まちナビさいたま
+                <span>管理者ページ</span>
+            </a>
+
+            <a href="{{ url_for('shopping_street_list') }}"
+               class="back-button">
+                商店街一覧へ戻る
+            </a>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="page-heading">
+            <p class="eyebrow">NEW SHOPPING STREET</p>
+            <h1>商店街の新規登録</h1>
+            <p class="page-description">
+                新しい商店街の情報を入力してください。
+            </p>
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-area">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="form-section">
+
+            <form method="POST" class="admin-form">
+
+                <div class="form-group">
+                    <label for="street_name">
+                        商店街名 <span class="required-label">必須</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="street_name"
+                        name="street_name"
+                        placeholder="例：〇〇商店街"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="address">
+                        住所 <span class="required-label">必須</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="address"
+                        name="address"
+                        placeholder="例：埼玉県さいたま市〇〇区..."
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">紹介文</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="商店街の特徴や魅力を入力してください。"
+                    ></textarea>
+                </div>
+
+                <div class="form-subheading">
+                    <h2>位置情報</h2>
+                    <p>地図表示などに使用する位置情報です。入力は任意です。</p>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="latitude">緯度</label>
+                        <input
+                            type="number"
+                            id="latitude"
+                            name="latitude"
+                            step="any"
+                            placeholder="例：35.8617"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="longitude">経度</label>
+                        <input
+                            type="number"
+                            id="longitude"
+                            name="longitude"
+                            step="any"
+                            placeholder="例：139.6455"
+                        >
+                    </div>
+
+                </div>
+
+                <p class="form-note">
+                    ※ 緯度と経度は両方入力するか、両方空欄にしてください。
+                </p>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('shopping_street_list') }}"
+                       class="cancel-button">
+                        キャンセル
+                    </a>
+
+                    <button type="submit" class="primary-button">
+                        登録する
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="footer">
+            <p>まちナビさいたま</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

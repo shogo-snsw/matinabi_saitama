@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイページ | まちナビさいたま</title>
+</head>
+<body>
+
+    <h1>マイページ</h1>
+
+    <p>{{ username }} さん、ログイン中です！</p>
+
+    <p>ユーザ権限：{{ role }}</p>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <button type="submit">ログアウト</button>
+    </form>
+
+</body>
+</html>

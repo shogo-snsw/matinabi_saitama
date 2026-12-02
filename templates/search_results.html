@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>検索結果 | まちナビさいたま</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/user.css') }}">
+</head>
+<body>
+
+    <header class="user-header">
+        <div class="user-header-inner">
+            <a href="{{ url_for('index') }}" class="user-logo">
+                まちナビさいたま
+            </a>
+        </div>
+    </header>
+
+    <main class="user-main">
+
+        <section class="user-heading">
+            <p class="user-eyebrow">SEARCH RESULTS</p>
+            <h1>検索結果</h1>
+            <p>選択した条件に合う商店街を紹介します。</p>
+        </section>
+
+        <section class="result-list">
+
+            {% if not has_search %}
+
+                <div class="result-empty">
+                    <h2>検索条件が選択されていません</h2>
+                    <p>ジャンルまたはタグを選択してください。</p>
+                </div>
+
+            {% elif results %}
+
+                <p class="result-count">
+                    {{ results|length }}件の商店街が見つかりました。
+                </p>
+
+                {% for street in results %}
+
+                    <a href="{{ url_for(
+                        'shopping_street_detail',
+                        street_id=street.street_id,
+                        category_ids=selected_category_ids,
+                        tag_ids=selected_tag_ids
+                    ) }}" class="result-card-link">
+
+                        <article class="result-card">
+
+                            <div class="result-card-heading">
+                                <span class="result-rank">
+                                    {{ street.ranking }}位
+                                </span>
+
+                                <h2>{{ street.street_name }}</h2>
+                            </div>
+
+                            <p class="result-address">
+                                {{ street.address }}
+                            </p>
+
+                            {% if street.description %}
+                                <p class="result-description">
+                                    {{ street.description }}
+                                </p>
+                            {% endif %}
+
+                            <div class="result-score">
+
+                                {% if selected_category_ids %}
+                                    <div class="score-item">
+                                        <span>ジャンル一致店舗数</span>
+                                        <strong>
+                                            {{ street.category_count }}店舗
+                                        </strong>
+                                    </div>
+                                {% endif %}
+
+                                {% if selected_tag_ids %}
+                                    <div class="score-item">
+                                        <span>タグ一致店舗数</span>
+                                        <strong>
+                                            {{ street.tag_count }}店舗
+                                        </strong>
+                                    </div>
+                                {% endif %}
+
+                                <div class="score-total">
+                                    <span>合計</span>
+                                    <strong>
+                                        {{ street.total_count }}店舗
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <p class="result-card-link-text">
+                                店舗一覧を見る →
+                            </p>
+
+                        </article>
+
+                    </a>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="result-empty">
+                    <h2>該当する商店街がありません</h2>
+                    <p>検索条件を変更して、もう一度お試しください。</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <div class="result-back">
+            <a href="{{ url_for('index') }}">
+                検索条件に戻る
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="user-footer">
+        <p>まちナビさいたま</p>
+    </footer>
+
+</body>
+</html>

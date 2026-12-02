@@ -1,0 +1,1147 @@
+
+/* =========================
+   基本設定
+========================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #F5F6F8;
+    color: #333333;
+    font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================
+   ヘッダー
+========================= */
+.header {
+    width: 100%;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.header-inner {
+    max-width: 1100px;
+    min-height: 72px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-logo {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.site-logo span {
+    display: block;
+    margin-top: 3px;
+    color: #888888;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.back-button {
+    padding: 9px 16px;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    color: #555555;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background-color: #F5F5F5;
+}
+
+/* =========================
+   メイン
+========================= */
+.main-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 42px 24px;
+}
+
+.page-heading {
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #FFA344;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.page-description {
+    margin-top: 12px;
+    color: #777777;
+    font-size: 14px;
+}
+
+/* =========================
+   メッセージ
+========================= */
+.flash-area {
+    margin-bottom: 20px;
+    padding: 13px 18px;
+    border: 1px solid #FFD5A6;
+    border-radius: 9px;
+    background-color: #FFF5E9;
+    color: #9A5A19;
+    font-size: 13px;
+}
+
+.flash-area p {
+    margin: 0;
+}
+
+/* =========================
+   一覧セクション
+========================= */
+.list-section {
+    padding: 28px;
+    border: 1px solid #EEEEEE;
+    border-radius: 13px;
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.035);
+}
+
+.section-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.section-top h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.section-top p {
+    margin: 7px 0 0;
+    color: #888888;
+    font-size: 13px;
+}
+
+/* =========================
+   登録ボタン
+========================= */
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 8px;
+    background-color: #FFA344;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background-color: #F28F2F;
+}
+
+.primary-button span {
+    font-size: 18px;
+}
+
+/* =========================
+   検索フォーム
+========================= */
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.search-input-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 430px;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    color: #999999;
+    font-size: 21px;
+    transform: translateY(-55%);
+}
+
+.search-input-wrap input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px 0 40px;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    font-size: 13px;
+    outline: none;
+}
+
+.search-input-wrap input:focus {
+    border-color: #FFA344;
+    box-shadow: 0 0 0 3px rgba(255, 163, 68, 0.13);
+}
+
+.search-button {
+    height: 42px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: #FFA344;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-button:hover {
+    background-color: #F28F2F;
+}
+
+.clear-button {
+    color: #888888;
+    font-size: 12px;
+}
+
+.clear-button:hover {
+    color: #F28F2F;
+    text-decoration: underline;
+}
+
+/* =========================
+   商店街カード
+========================= */
+.street-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.street-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 21px;
+    border: 1px solid #EAEAEA;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    transition: 0.2s;
+}
+
+.street-card:hover {
+    border-color: #FFD1A0;
+}
+
+.street-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.street-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.street-title h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.street-id {
+    padding: 4px 8px;
+    border-radius: 5px;
+    background-color: #FFF1E2;
+    color: #E98C32;
+    font-size: 11px;
+}
+
+.info-item {
+    display: flex;
+    gap: 12px;
+    margin-top: 9px;
+}
+
+.info-label {
+    flex-shrink: 0;
+    width: 52px;
+    color: #999999;
+    font-size: 12px;
+}
+
+.info-item p {
+    margin: 0;
+    color: #666666;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.street-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 7px;
+}
+
+.street-actions form {
+    margin: 0;
+}
+
+.store-button,
+.edit-button,
+.delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.store-button {
+    border: 1px solid #FFA344;
+    background-color: #FFF5E9;
+    color: #E98C32;
+}
+
+.store-button:hover {
+    background-color: #FFE7CB;
+}
+
+.edit-button {
+    border: 1px solid #DDDDDD;
+    background-color: #FFFFFF;
+    color: #555555;
+}
+
+.edit-button:hover {
+    background-color: #F5F5F5;
+}
+
+.delete-button {
+    border: 1px solid #F0CACA;
+    background-color: #FFFFFF;
+    color: #D66B6B;
+}
+
+.delete-button:hover {
+    background-color: #FFF0F0;
+}
+
+/* =========================
+   データなし・検索結果なし
+========================= */
+.empty-state {
+    padding: 55px 20px;
+    border: 1px dashed #DDDDDD;
+    border-radius: 10px;
+    background-color: #FAFAFA;
+    text-align: center;
+}
+
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background-color: #FFF1E2;
+    color: #FFA344;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.empty-state h3 {
+    margin: 0 0 9px;
+    font-size: 15px;
+}
+
+.empty-state p {
+    margin: 0;
+    color: #888888;
+    font-size: 12px;
+}
+
+/* =========================
+   フッター
+========================= */
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #E8E8E8;
+    color: #AAAAAA;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================
+   スマートフォン対応
+========================= */
+@media (max-width: 700px) {
+
+    .header-inner {
+        min-height: 65px;
+        padding: 0 16px;
+    }
+
+    .site-logo {
+        font-size: 16px;
+    }
+
+    .main-container {
+        padding: 30px 16px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .list-section {
+        padding: 19px 15px;
+    }
+
+    .section-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .primary-button {
+        width: 100%;
+    }
+
+    .search-form {
+        flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+        max-width: none;
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .search-button {
+        flex: 1;
+    }
+
+    .street-card {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 18px;
+        padding: 17px;
+    }
+
+    .street-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 7px;
+    }
+
+    .store-button,
+    .edit-button,
+    .delete-button {
+        width: 100%;
+        padding: 0 5px;
+    }
+}
+
+
+/* =========================
+   店舗一覧
+========================= */
+.store-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.store-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 21px;
+    border: 1px solid #EAEAEA;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    transition: 0.2s;
+}
+
+.store-card:hover {
+    border-color: #FFD1A0;
+}
+
+.store-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.store-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.store-title h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.store-id {
+    padding: 4px 8px;
+    border-radius: 5px;
+    background-color: #FFF1E2;
+    color: #E98C32;
+    font-size: 11px;
+}
+
+.category-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: #FFF5E9;
+    color: #D9852B;
+    font-size: 11px;
+}
+
+.store-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.store-actions form {
+    margin: 0;
+}
+
+/* =========================
+   店舗一覧のスマートフォン対応
+========================= */
+@media (max-width: 700px) {
+
+    .store-card {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 18px;
+        padding: 17px;
+    }
+
+    .store-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .store-actions .edit-button,
+    .store-actions .delete-button {
+        width: 100%;
+    }
+}
+
+
+/* =========================
+   登録・編集フォーム共通
+========================= */
+
+.form-section {
+    max-width: 760px;
+    margin: 0 auto 50px;
+    padding: 32px;
+    border: 1px solid #EAEAEA;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #333333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.required-label {
+    margin-left: 5px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background-color: #FFF0E5;
+    color: #E7832D;
+    font-size: 11px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #DDDDDD;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    color: #333333;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.7;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #FFA344;
+    box-shadow: 0 0 0 3px rgba(255, 163, 68, 0.15);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #AAAAAA;
+}
+
+.form-subheading {
+    padding-top: 10px;
+    border-top: 1px solid #EEEEEE;
+}
+
+.form-subheading h2 {
+    margin: 0 0 7px;
+    font-size: 16px;
+    color: #333333;
+}
+
+.form-subheading p {
+    margin: 0;
+    color: #888888;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-note {
+    margin: -12px 0 0;
+    color: #888888;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #EEEEEE;
+}
+
+.cancel-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 22px;
+    border: 1px solid #DDDDDD;
+    border-radius: 7px;
+    color: #555555;
+    background-color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.cancel-button:hover {
+    background-color: #F5F5F5;
+}
+
+.form-actions .primary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 7px;
+    background-color: #FFA344;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.form-actions .primary-button:hover {
+    background-color: #F09232;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 700px) {
+    .form-section {
+        padding: 22px 17px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions .primary-button,
+    .form-actions .cancel-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+
+/* =========================
+   店舗登録フォーム
+========================= */
+
+.belonging-street {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 17px;
+    border-radius: 8px;
+    background-color: #FFF5E9;
+}
+
+.belonging-street span {
+    color: #888888;
+    font-size: 13px;
+}
+
+.belonging-street strong {
+    color: #D9852B;
+    font-size: 14px;
+}
+
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #DDDDDD;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    color: #333333;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group select:focus {
+    border-color: #FFA344;
+    box-shadow: 0 0 0 3px rgba(255, 163, 68, 0.15);
+}
+
+/* =========================
+   タグ選択エリア
+========================= */
+
+.tag-form-group {
+    padding: 20px;
+    border: 1px solid #EEEEEE;
+    border-radius: 9px;
+    background-color: #FAFAFA;
+}
+
+.tag-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tag-limit-label {
+    padding: 4px 9px;
+    border-radius: 15px;
+    background-color: #FFF0E5;
+    color: #D9852B;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tag-description {
+    margin: 5px 0 13px;
+    color: #888888;
+    font-size: 12px;
+}
+
+.tag-selection-count {
+    margin-bottom: 10px;
+    color: #666666;
+    font-size: 13px;
+}
+
+.tag-selection-count strong {
+    color: #D9852B;
+    font-size: 15px;
+}
+
+.tag-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    margin-bottom: 13px;
+    border: 1px solid #DDDDDD;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    font-size: 13px;
+    outline: none;
+}
+
+.tag-search:focus {
+    border-color: #FFA344;
+    box-shadow: 0 0 0 3px rgba(255, 163, 68, 0.15);
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 2px;
+}
+
+.tag-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border: 1px solid #DDDDDD;
+    border-radius: 20px;
+    background-color: #FFFFFF;
+    color: #555555;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tag-item:hover {
+    border-color: #FFA344;
+    background-color: #FFF9F2;
+}
+
+.tag-item:has(input:checked) {
+    border-color: #FFA344;
+    background-color: #FFF0E0;
+    color: #C87522;
+}
+
+.tag-item input {
+    width: auto;
+    margin: 0;
+    accent-color: #F39A3D;
+}
+
+.tag-item input:disabled {
+    cursor: not-allowed;
+}
+
+.tag-item:has(input:disabled:not(:checked)) {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.tag-item.hidden {
+    display: none;
+}
+
+.selected-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 13px;
+}
+
+.selected-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 18px;
+    background-color: #FFA344;
+    color: #FFFFFF;
+    font-size: 12px;
+}
+
+.remove-tag {
+    padding: 0;
+    border: none;
+    background: none;
+    color: #FFFFFF;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.remove-tag:hover {
+    opacity: 0.7;
+}
+
+.tag-limit-message {
+    margin: 12px 0 0;
+    color: #888888;
+    font-size: 12px;
+}
+
+.no-tags-message {
+    color: #888888;
+    font-size: 13px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 700px) {
+    .tag-form-group {
+        padding: 15px;
+    }
+
+    .tag-list {
+        gap: 7px;
+    }
+
+    .tag-item {
+        padding: 7px 10px;
+    }
+}
+
+
+
+/* =========================
+   ジャンル管理画面
+========================= */
+
+.category-container {
+    max-width: 1100px;
+}
+
+.category-content {
+    margin-top: 35px;
+}
+
+.category-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.category-toolbar h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #333333;
+}
+
+.category-toolbar p {
+    margin: 0;
+    color: #777777;
+    font-size: 14px;
+}
+
+.category-toolbar .primary-button {
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.category-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.category-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.category-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.category-table th {
+    padding: 16px;
+    background: #FFF7EF;
+    color: #555555;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.category-table td {
+    padding: 18px 16px;
+    border-bottom: 1px solid #EEEEEE;
+    color: #444444;
+    font-size: 14px;
+}
+
+.category-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.category-name {
+    font-weight: 600;
+    color: #333333;
+}
+
+.store-count {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #F5F6F8;
+    color: #666666;
+    font-size: 13px;
+}
+
+.category-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.category-actions form {
+    margin: 0;
+}
+
+.category-actions a,
+.category-actions button {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-button {
+    background: #FFF0DD;
+    color: #C87820;
+    border: 1px solid #FFE0B8;
+}
+
+.edit-button:hover {
+    background: #FFE5C5;
+}
+
+.delete-button {
+    background: #FFF0F0;
+    color: #D9534F;
+    border: 1px solid #F5D0D0;
+}
+
+.delete-button:hover {
+    background: #FFE0E0;
+}
+
+.category-empty {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.category-empty p {
+    margin: 0 0 10px;
+    color: #555555;
+    font-weight: 600;
+}
+
+.category-empty span {
+    color: #999999;
+    font-size: 14px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 650px) {
+    .category-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .category-toolbar .primary-button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .category-card {
+        padding: 12px;
+    }
+
+    .category-table th,
+    .category-table td {
+        padding: 13px 10px;
+    }
+
+    .category-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .category-actions a,
+    .category-actions button {
+        text-align: center;
+    }
+}

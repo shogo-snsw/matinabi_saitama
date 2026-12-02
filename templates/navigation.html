@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ street['street_name'] }}までのナビ | まちナビさいたま</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/user.css') }}">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="{{ url_for('index') }}" class="logo">
+            まちナビさいたま
+        </a>
+    </div>
+</header>
+
+<main class="map-page">
+
+    <div class="back-link">
+        <a href="{{ url_for(
+            'shopping_street_map',
+            street_id=street['street_id'],
+            category_ids=selected_category_ids,
+            tag_ids=selected_tag_ids
+        ) }}">
+            ← 周辺マップに戻る
+        </a>
+    </div>
+
+    <section class="map-heading">
+        <h1>{{ street['street_name'] }}までのナビ</h1>
+        <p>出発地点を指定して、徒歩ルートを検索できます。</p>
+    </section>
+
+    <section class="navigation-panel">
+
+        <h2>目的地</h2>
+        <p>{{ street['street_name'] }}</p>
+        <p>{{ street['address'] }}</p>
+
+        <hr>
+
+        <h2>出発地点</h2>
+
+        <button type="button" id="currentLocationButton">
+            現在地から出発
+        </button>
+
+        <p>または、住所・施設名から検索</p>
+
+        <div class="navigation-search">
+            <input
+                type="text"
+                id="departureInput"
+                placeholder="例：大宮駅、さいたま新都心駅"
+            >
+
+            <button type="button" id="searchButton">
+                出発地点を検索
+            </button>
+        </div>
+
+        <div id="searchResults"></div>
+
+        <p id="navigationStatus" role="status"></p>
+
+        <div id="routeInformation" hidden>
+            <h3>徒歩ルート</h3>
+            <p id="routeDistance"></p>
+            <p id="routeDuration"></p>
+        </div>
+
+    </section>
+
+    <div
+        id="navigationMap"
+        data-latitude="{{ street['latitude'] }}"
+        data-longitude="{{ street['longitude'] }}"
+    ></div>
+
+    <div class="back-link">
+        <a href="{{ url_for(
+            'shopping_street_map',
+            street_id=street['street_id'],
+            category_ids=selected_category_ids,
+            tag_ids=selected_tag_ids
+        ) }}">
+            周辺マップに戻る
+        </a>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>&copy; まちナビさいたま</p>
+</footer>
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin="">
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const mapElement = document.getElementById("navigationMap");
+
+    const destination = {
+        lat: Number(mapElement.dataset.latitude),
+        lon: Number(mapElement.dataset.longitude)
+    };
+
+    const map = L.map("navigationMap").setView(
+        [destination.lat, destination.lon],
+        15
+    );
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">' +
+                'OpenStreetMap</a> contributors'
+        }
+    ).addTo(map);
+
+    // 目的地のマーカー
+    L.marker([destination.lat, destination.lon])
+        .addTo(map)
+        .bindPopup("{{ street['street_name'] | e }}")
+        .openPopup();
+
+    let routeLayer = null;
+    let departureMarker = null;
+
+    const status = document.getElementById("navigationStatus");
+    const searchResults = document.getElementById("searchResults");
+
+    // 徒歩ルートを取得して表示
+    async function showRoute(startLat, startLon, startName) {
+
+        status.textContent = "徒歩ルートを検索しています...";
+
+        document.getElementById("routeInformation").hidden = true;
+
+        const url =
+            "https://routing.openstreetmap.de/routed-foot/route/v1/driving/" +
+            `${startLon},${startLat};${destination.lon},${destination.lat}` +
+            "?overview=full&geometries=geojson&steps=false";
+
+        try {
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("ルート検索に失敗しました。");
+            }
+
+            const data = await response.json();
+
+            if (data.code !== "Ok" || !data.routes.length) {
+                throw new Error("この出発地点からの徒歩ルートが見つかりませんでした。");
+            }
+
+            const route = data.routes[0];
+
+            // 前のルートを削除
+            if (routeLayer) {
+                map.removeLayer(routeLayer);
+            }
+
+            if (departureMarker) {
+                map.removeLayer(departureMarker);
+            }
+
+            // 出発地点のマーカー
+            departureMarker = L.marker([startLat, startLon])
+                .addTo(map)
+                .bindPopup("出発地点：" + startName);
+
+            // ルートを描画
+            routeLayer = L.geoJSON(route.geometry, {
+                style: {
+                    color: "#3388ff",
+                    weight: 6,
+                    opacity: 0.8
+                }
+            }).addTo(map);
+
+            // 地図の表示範囲をルート全体に合わせる
+            map.fitBounds(routeLayer.getBounds(), {
+                padding: [30, 30]
+            });
+
+            // 距離をkmに変換
+            const distanceKm = route.distance / 1000;
+
+            // 時間を分に変換
+            const durationMinutes = Math.round(route.duration / 60);
+
+            document.getElementById("routeDistance").textContent =
+                "距離：約" + distanceKm.toFixed(2) + " km";
+
+            document.getElementById("routeDuration").textContent =
+                "所要時間：約" + durationMinutes + " 分";
+
+            document.getElementById("routeInformation").hidden = false;
+
+            status.textContent = "徒歩ルートを表示しました。";
+
+        } catch (error) {
+            status.textContent = error.message;
+        }
+    }
+
+    // 住所・施設名を検索
+    document.getElementById("searchButton")
+        .addEventListener("click", async function () {
+
+            const query = document.getElementById("departureInput")
+                .value.trim();
+
+            if (!query) {
+                status.textContent = "住所または施設名を入力してください。";
+                return;
+            }
+
+            status.textContent = "出発地点を検索しています...";
+            searchResults.innerHTML = "";
+
+            try {
+                const params = new URLSearchParams({
+                    q: query,
+                    format: "jsonv2",
+                    limit: "5",
+                    countrycodes: "jp",
+                    "accept-language": "ja"
+                });
+
+                const response = await fetch(
+                    "https://nominatim.openstreetmap.org/search?" + params
+                );
+
+                if (!response.ok) {
+                    throw new Error("場所の検索に失敗しました。時間をおいて再度お試しください。");
+                }
+
+                const results = await response.json();
+
+                if (results.length === 0) {
+                    status.textContent =
+                        "場所が見つかりませんでした。別の表記で検索してください。";
+                    return;
+                }
+
+                status.textContent = "出発地点を選択してください。";
+
+                results.forEach(function (place) {
+
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "departure-result";
+                    button.textContent = place.display_name;
+
+                    button.addEventListener("click", function () {
+                        showRoute(
+                            Number(place.lat),
+                            Number(place.lon),
+                            place.display_name
+                        );
+                    });
+
+                    searchResults.appendChild(button);
+                });
+
+            } catch (error) {
+                status.textContent = error.message;
+            }
+        });
+
+    // 現在地から出発
+    document.getElementById("currentLocationButton")
+        .addEventListener("click", function () {
+
+            if (!navigator.geolocation) {
+                status.textContent =
+                    "このブラウザでは現在地を取得できません。";
+                return;
+            }
+
+            status.textContent = "現在地を取得しています...";
+
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+
+                    showRoute(lat, lon, "現在地");
+
+                },
+                function (error) {
+
+                    if (error.code === 1) {
+                        status.textContent =
+                            "位置情報の利用が許可されていません。";
+                    } else if (error.code === 2) {
+                        status.textContent =
+                            "現在地を取得できませんでした。";
+                    } else {
+                        status.textContent =
+                            "位置情報の取得がタイムアウトしました。";
+                    }
+
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 60000
+                }
+            );
+        });
+
+});
+</script>
+
+</body>
+</html>

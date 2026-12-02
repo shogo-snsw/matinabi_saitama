@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ street['street_name'] }} 周辺マップ | まちナビさいたま</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="{{ url_for('index') }}" class="logo">
+            まちナビさいたま
+        </a>
+    </div>
+</header>
+
+<main class="map-page">
+
+    <!-- 戻るリンク -->
+    <div class="back-link">
+        <a href="{{ url_for(
+            'shopping_street_detail',
+            street_id=street['street_id'],
+            category_ids=selected_category_ids,
+            tag_ids=selected_tag_ids
+        ) }}">
+            ← 商店街の詳細に戻る
+        </a>
+    </div>
+
+    <!-- 商店街情報 -->
+    <section class="map-heading">
+        <h1>{{ street['street_name'] }}</h1>
+        <p>{{ street['address'] }}</p>
+        <h2>周辺マップ</h2>
+        <p>商店街の場所と周辺の様子を地図で確認できます。</p>
+    </section>
+
+    <div class="navigation-link">
+        <a href="{{ url_for(
+            'shopping_street_navigation',
+            street_id=street['street_id'],
+            category_ids=selected_category_ids,
+            tag_ids=selected_tag_ids
+        ) }}">
+            ここまでナビ
+        </a>
+    </div>
+    
+    <!-- 地図 -->
+    {% if street['latitude'] is not none
+          and street['longitude'] is not none %}
+
+        <div
+            id="map"
+            data-latitude="{{ street['latitude'] }}"
+            data-longitude="{{ street['longitude'] }}"
+        ></div>
+
+    {% else %}
+
+        <div class="map-error">
+            <p>この商店街の位置情報が登録されていません。</p>
+            <p>管理者画面から緯度・経度を登録してください。</p>
+        </div>
+
+    {% endif %}
+
+    <!-- 戻るボタン -->
+    <div class="map-bottom-link">
+        <a href="{{ url_for(
+            'shopping_street_detail',
+            street_id=street['street_id'],
+            category_ids=selected_category_ids,
+            tag_ids=selected_tag_ids
+        ) }}">
+            商店街の詳細に戻る
+        </a>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>&copy; まちナビさいたま</p>
+</footer>
+
+<!-- Leaflet JS -->
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const mapElement = document.getElementById("map");
+
+    // 地図が存在しない場合は終了
+    if (!mapElement) {
+        return;
+    }
+
+    // 商店街の緯度・経度を取得
+    const latitude = Number(mapElement.dataset.latitude);
+    const longitude = Number(mapElement.dataset.longitude);
+
+    // 緯度・経度の確認
+    if (
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude)
+    ) {
+        mapElement.innerHTML =
+            "位置情報が正しく登録されていません。";
+        return;
+    }
+
+    // 地図を作成
+    const map = L.map("map").setView(
+        [latitude, longitude],
+        16
+    );
+
+    // OpenStreetMapの地図タイルを表示
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">' +
+                'OpenStreetMap</a> contributors'
+        }
+    ).addTo(map);
+
+    // 商店街の位置にマーカーを設置
+    L.marker([latitude, longitude])
+        .addTo(map)
+        .bindPopup(
+            "{{ street['street_name'] | e }}"
+        )
+        .openPopup();
+
+});
+</script>
+
+</body>
+</html>

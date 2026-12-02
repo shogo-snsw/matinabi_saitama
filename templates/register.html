@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ユーザ登録 | まちナビさいたま</title>
+</head>
+<body>
+
+    <h1>ユーザ登録</h1>
+
+    <!-- メッセージ表示 -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <div>
+            <label for="username">ユーザ名</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                minlength="3"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="password">パスワード</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="8"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="password_confirm">パスワード（確認）</label>
+            <input
+                type="password"
+                id="password_confirm"
+                name="password_confirm"
+                minlength="8"
+                required
+            >
+        </div>
+
+        <button type="submit">登録する</button>
+
+    </form>
+
+</body>
+</html>

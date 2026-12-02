@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商店街を探す | まちナビさいたま</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/user.css') }}">
+</head>
+<body>
+
+    <header class="user-header">
+        <div class="user-header-inner">
+            <a href="{{ url_for('index') }}" class="user-logo">
+                まちナビさいたま
+            </a>
+        </div>
+    </header>
+
+    <main class="user-main">
+
+        <section class="user-heading">
+            <p class="user-eyebrow">FIND YOUR SHOPPING STREET</p>
+            <h1>お気に入りの商店街を探そう</h1>
+            <p>
+                気になるジャンルやお店の特徴を選んで、
+                あなたに合った商店街を見つけましょう。
+            </p>
+        </section>
+
+        <form action="{{ url_for('search_results') }}"
+              method="GET"
+              class="search-form">
+
+            <section class="search-section">
+                <div class="search-section-heading">
+                    <h2>ジャンルから探す</h2>
+                    <p>気になるお店の種類を選択してください。</p>
+                </div>
+
+                <div class="choice-list">
+                    {% for category in categories %}
+                        <label class="choice-item">
+                            <input
+                                type="checkbox"
+                                name="category_ids"
+                                value="{{ category.category_id }}"
+                            >
+                            <span>{{ category.category_name }}</span>
+                        </label>
+                    {% else %}
+                        <p>登録されているジャンルはありません。</p>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="search-section">
+                <div class="search-section-heading">
+                    <h2>タグから探す</h2>
+                    <p>お店の特徴や楽しみ方を選択してください。</p>
+                </div>
+
+                <div class="choice-list">
+                    {% for tag in tags %}
+                        <label class="choice-item">
+                            <input
+                                type="checkbox"
+                                name="tag_ids"
+                                value="{{ tag.tag_id }}"
+                            >
+                            <span>{{ tag.tag_name }}</span>
+                        </label>
+                    {% else %}
+                        <p>登録されているタグはありません。</p>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <div class="search-actions">
+                <button type="reset" class="reset-button">
+                    条件をリセット
+                </button>
+
+                <button type="submit" class="search-button">
+                    この条件で検索する
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <footer class="user-footer">
+        <p>まちナビさいたま</p>
+    </footer>
+
+</body>
+</html>

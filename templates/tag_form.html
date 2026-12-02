@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | まちナビさいたま</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/shopping_street.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="{{ url_for('admin') }}" class="site-logo">
+                まちナビさいたま
+                <span>管理者ページ</span>
+            </a>
+
+            <a href="{{ url_for('tag_list') }}" class="back-button">
+                タグ一覧へ戻る
+            </a>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="page-heading">
+            <p class="eyebrow">TAG MANAGEMENT</p>
+            <h1>{{ page_title }}</h1>
+            <p class="page-description">
+                店舗の特徴を表すタグを登録・編集できます。
+            </p>
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-area">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="form-section">
+
+            <form method="POST" class="admin-form">
+
+                <div class="form-group">
+                    <label for="tag_name">
+                        タグ名
+                        <span class="required-label">必須</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="tag_name"
+                        name="tag_name"
+                        value="{{ tag.tag_name if tag else '' }}"
+                        placeholder="例：食べ歩き"
+                        required
+                    >
+
+                    <p class="form-help">
+                        店舗の特徴が伝わるタグ名を入力してください。
+                    </p>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('tag_list') }}"
+                       class="cancel-button">
+                        キャンセル
+                    </a>
+
+                    <button type="submit" class="primary-button">
+                        {{ submit_label }}
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="footer">
+            <p>まちナビさいたま</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

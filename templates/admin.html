@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者ページ | まちナビさいたま</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="{{ url_for('admin') }}" class="site-logo">
+                まちナビさいたま
+                <span>管理者ページ</span>
+            </a>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button type="submit" class="logout-button">
+                    ログアウト
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="welcome-section">
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>管理者ページ</h1>
+            <p class="welcome-text">
+                まちナビさいたまのデータを管理できます。
+            </p>
+        </section>
+
+        <section class="management-section">
+            <div class="section-heading">
+                <div>
+                    <h2>データ管理</h2>
+                    <p>管理する項目を選択してください。</p>
+                </div>
+            </div>
+
+            <div class="management-grid">
+
+                <a href="{{ url_for('shopping_street_list') }}"
+                   class="management-card">
+                    <div class="card-icon street-icon">街</div>
+                    <div class="card-content">
+                        <h3>商店街・店舗の管理</h3>
+                        <p>
+                            商店街の情報や、所属する店舗の
+                            登録・編集・削除を行います。
+                        </p>
+                    </div>
+                    <span class="card-arrow">›</span>
+                </a>
+
+                <a href="{{ url_for('category_list') }}"
+                   class="management-card">
+                    <div class="card-icon category-icon">種</div>
+                    <div class="card-content">
+                        <h3>ジャンルの管理</h3>
+                        <p>
+                            店舗の検索などに使用する
+                            ジャンルを管理します。
+                        </p>
+                    </div>
+                    <span class="card-arrow">›</span>
+                </a>
+
+                <a href="{{ url_for('tag_list') }}"
+                   class="management-card">
+                    <div class="card-icon tag-icon">#</div>
+                    <div class="card-content">
+                        <h3>タグの管理</h3>
+                        <p>
+                            店舗の特徴を表すタグの
+                            登録・編集・削除を行います。
+                        </p>
+                    </div>
+                    <span class="card-arrow">›</span>
+                </a>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>まちナビさいたま</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
